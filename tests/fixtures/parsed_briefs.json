@@ -1,0 +1,58 @@
+[
+  {
+    "advertiser": "Acme Shoes",
+    "vertical": "Retail",
+    "primary_kpi": "ctr",
+    "geo": "US",
+    "budget_usd": 30000.0,
+    "impression_goal": null
+  },
+  {
+    "advertiser": "Burger Bazaar",
+    "vertical": "QSR",
+    "primary_kpi": "in_view_rate",
+    "geo": "US",
+    "budget_usd": 15000.0,
+    "impression_goal": 800000
+  },
+  {
+    "advertiser": "CineVerse",
+    "vertical": "Entertainment",
+    "primary_kpi": "ctr",
+    "geo": "EMEA",
+    "budget_usd": 40000.0,
+    "impression_goal": null
+  },
+  {
+    "advertiser": "Stellar Bank",
+    "vertical": "Finance",
+    "primary_kpi": "ctr",
+    "geo": "US",
+    "budget_usd": 20000.0,
+    "impression_goal": 800000
+  },
+  {
+    "advertiser": "Wanderlust Air",
+    "vertical": "Travel",
+    "primary_kpi": "in_view_rate",
+    "geo": "APAC",
+    "budget_usd": 18000.0,
+    "impression_goal": 850000
+  },
+  {
+    "advertiser": null,
+    "vertical": null,
+    "primary_kpi": "in_view_rate",
+    "geo": "US",
+    "budget_usd": 25000.0,
+    "impression_goal": null
+  },
+  {
+    "advertiser": null,
+    "vertical": "Finance",
+    "primary_kpi": null,
+    "geo": "EMEA",
+    "budget_usd": 25000.0,
+    "impression_goal": null
+  }
+]
