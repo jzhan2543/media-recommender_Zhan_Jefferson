@@ -96,7 +96,6 @@ streamlit_app.py        # fallback UI
 prompts/                # Markdown system prompts for the three Claude calls
 tests/                  # pytest
 docs/
-  CONTEXT.md            # shared decisions + file-ownership map (parallel-build coordination doc)
   DEFENSE.md            # long-form decision document (source of truth)
   architecture.md       # Mermaid diagrams (rendered inline on GitHub)
 slides/                 # deck (curated subset of DEFENSE.md)

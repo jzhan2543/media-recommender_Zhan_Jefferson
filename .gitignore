@@ -1,3 +1,4 @@
+# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -5,15 +6,30 @@ __pycache__/
 .ruff_cache/
 .venv/
 venv/
+
+# Secrets
 .env
+
+# OS / editor temp
 .DS_Store
 ~$*
 
+# Node / frontend build
 node_modules/
 dist/
 build/
 .vite/
 
+# Slide deck binaries (source of truth is slides/deck.md)
 slides/*.pdf
 slides/*.pptx
-!slides/.gitkeep
+
+# Claude Code local worktrees
+.claude/
+
+# Case brief (Kargo IP, not a deliverable)
+AI Engineer Case Study.docx
+
+# Internal parallel-build coordination docs
+docs/CONTEXT.md
+docs/streams/
