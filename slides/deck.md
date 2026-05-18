@@ -172,18 +172,16 @@ Flag `low_inventory_confidence` when `inventory_risk < 0.80`.
 
 ---
 
-# Demo — brief #1 (happy path)
+# Demo — brief #1 (full pipeline)
 
 > "Acme Shoes is a Retail advertiser running in the US with a $30,000 budget. They care most about click-through rate."
 
-**Flow:**
-1. <span class="llm">parse_brief</span> → `ClientBrief(advertiser="Acme Shoes", vertical="Retail", primary_kpi="ctr", geo="US", budget_usd=30000)` — no missing slots
-2. <span class="det">benchmarks + estimate + inventory + rank</span> — 6 candidates evaluated, top CTR product wins
-3. <span class="llm">compose_rationale</span> → 3–5 sentences explaining the pick + what was given up
+![bg right:55% w:760](demo-brief1-happy.png)
 
-**UI shows:** interpreted brief (KV table) · top pick with CPM + benchmarks + risk-adjusted imps · rejected alternatives in accordion · rationale paragraph.
-
-<span class="footnote">Screenshot to be inserted from `web/` after Stage 2 integration.</span>
+1. <span class="llm">parse_brief</span> → `ClientBrief(advertiser="Acme Shoes", vertical="Retail", primary_kpi="ctr", geo="US", budget_usd=30000)`
+2. <span class="det">benchmarks + estimate + inventory + rank</span> — no single product clears 2M required imps, so `bundled_for_scale` fires
+3. <span class="det">rank_and_select</span> picks top-2 by CTR: Commerce Connect (1.23%) + Attention Builder (1.00%)
+4. <span class="llm">compose_rationale</span> → narrates the bundle + why Premium Takeover lost
 
 ---
 
@@ -191,11 +189,12 @@ Flag `low_inventory_confidence` when `inventory_risk < 0.80`.
 
 > "A new mobile app wants efficient awareness in the US with a $25,000 budget and strong in-view performance, but they have not provided their vertical."
 
-**Flow:**
+![bg right:55% w:760](demo-brief6-clarify.png)
+
 1. <span class="llm">parse_brief</span> → `ClientBrief(..., vertical=None, primary_kpi="in_view_rate", ...)` — `missing_required() == ["vertical"]`
-2. Conditional edge → <span class="llm">ask_followup</span> (Haiku 4.5):
-   > *"What vertical is this advertiser — Retail, Finance, Travel, QSR, or Entertainment?"*
-3. User replies "Retail" → re-parse merges, loop falls through
+2. Conditional edge → <span class="llm">ask_followup</span> (Haiku 4.5) returns:
+   > *"What vertical is the advertiser in — Retail, Finance, Travel, QSR, or Entertainment?"*
+3. Graph HALTs at END. User replies "Retail" → next turn re-enters at parse_brief, `merge_brief` preserves prior slots, loop falls through
 4. Deterministic pipeline + <span class="llm">compose</span> as before
 
 **The loop is the killer feature for adoption.** Strategists don't have to remember the schema; the system asks for exactly what's missing.

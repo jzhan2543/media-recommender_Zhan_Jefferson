@@ -6,6 +6,8 @@ A chatbot that turns a free-text client brief into a Kargo product recommendatio
 
 Prereqs: Python 3.11+, Node 18+ (for the React UI), an Anthropic API key.
 
+> **LLM choice.** The spec recommends "a local LLM HTTP API via Ollama or LLM API of your choice." We chose the **Anthropic API** (Claude Sonnet 4.6 for parse + compose, Claude Haiku 4.5 for follow-ups) for tool-use reliability on the strict-enum parse step and tone on the rationale prose. Rationale and the alternatives we considered are in [`docs/DEFENSE.md` §4.6](docs/DEFENSE.md#46-model-choice--sonnet-46-for-parse--compose-haiku-45-for-follow-ups).
+
 ```bash
 # 1. Clone and enter the project root
 cd "Kargo AI Engineer Case Study"
@@ -50,9 +52,11 @@ Prints the `Recommendation` as JSON.
 
 ## Architecture
 
-LangGraph `StateGraph` with seven nodes: `parse_brief → (needs_clarification?) → ask_followup → compute_benchmarks → estimate_impressions → check_inventory → rank_and_bundle → compose_rationale`. The pink nodes call Claude; the blue nodes are pure Python over three pandas DataFrames. See [`docs/architecture.md`](docs/architecture.md) for the rendered diagrams.
+LangGraph `StateGraph` with seven nodes: `parse_brief → (needs_clarification?) → ask_followup → compute_benchmarks → estimate_impressions → check_inventory → rank_and_bundle → compose_rationale`. The pink nodes call Claude; the blue nodes are pure Python over three pandas DataFrames.
 
-> **Diagram rendering.** The Mermaid sources in `docs/architecture.md` and `docs/DEFENSE.md` render inline on GitHub and in most Markdown viewers (VS Code, Cursor, Obsidian). A static PNG is not committed — `mmdc` (the Mermaid CLI) was not available in the build environment and the heads-up was to ship Mermaid source only. To render locally: `npm install -g @mermaid-js/mermaid-cli && mmdc -i docs/architecture.md -o docs/architecture.png` (needs Node 18+).
+![Architecture diagram](docs/architecture-overview.png)
+
+The Mermaid sources for both diagrams (the node graph above and the LLM-vs-deterministic boundary view) live in [`docs/architecture.md`](docs/architecture.md) and render inline on GitHub. Rendered PNGs are committed at [`docs/architecture-overview.png`](docs/architecture-overview.png) and [`docs/architecture-boundary.png`](docs/architecture-boundary.png). To re-render after editing the Mermaid source: `npm install -g @mermaid-js/mermaid-cli && mmdc -i docs/architecture.md -o docs/architecture-overview.png -w 1600 -H 900 -b white` (needs Node 18+).
 
 ## Design decisions
 
