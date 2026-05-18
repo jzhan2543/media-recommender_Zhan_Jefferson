@@ -37,8 +37,6 @@ marp slides/deck.md --pptx -o slides/deck.pptx
 
 ## Notes
 
-- The architecture slide references `../docs/architecture-overview.png`. That file isn't currently rendered (`mmdc` wasn't available in the build env). Either:
-  - Render it from `docs/architecture.md` with `mmdc -i docs/architecture.md -o docs/architecture-overview.png` (the first Mermaid block), or
-  - Edit the slide to inline the Mermaid source — Marp supports `<div class="mermaid">…</div>` with the Mermaid plugin.
-- The two demo slides include placeholders for UI screenshots. Capture them once Stage 2 wires the graph into the React UI and paste into the slides.
+- The architecture slide uses [`../docs/architecture-overview.png`](../docs/architecture-overview.png), rendered from the first Mermaid block in [`../docs/architecture.md`](../docs/architecture.md). A companion `architecture-boundary.png` covers the LLM-vs-deterministic boundary diagram. To re-render after editing the Mermaid source: `mmdc -i docs/architecture.md -o docs/architecture-overview.png -w 1600 -H 900 -b white` (needs Node 18+).
+- Demo slides 10 and 11 use `demo-brief1-happy.png` and `demo-brief6-clarify.png` captured live from the React UI against the real Anthropic API. To refresh: start `uvicorn api.main:app` + `npm run dev` in `web/`, then run the puppeteer script noted in the repo (or grab them by hand).
 - PDF/PPTX outputs are gitignored — render on demand.
